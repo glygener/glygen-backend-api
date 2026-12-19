@@ -1,4 +1,9 @@
-{"record_type":"protein","table_id":"snv_disease","record_id":"P31749-1"}
+{
+  "record_type": "protein",
+  "table_id": "glycosylation_reported_with_glycan",
+  "record_id": "P00533-1"
+}
+
 
 
 

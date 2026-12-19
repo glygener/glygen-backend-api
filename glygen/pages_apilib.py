@@ -186,9 +186,9 @@ def filter_init(config_obj, query_obj):
     q = {"recordid":{"$regex":record_id, "$options":"i"}, "recordtype": record_type}
     batch_doc = dbh["c_batch"].find_one(q)
     if batch_doc != None:
-        for sec in batch_doc["sections"]:
-            if sec in doc:
-                doc[sec] += batch_doc["sections"][sec]
+        for s in batch_doc["sections"]:
+            if s in doc:
+                doc[s] += batch_doc["sections"][s]
 
     for s in doc:
         debug_obj["after"][s] = len(doc[s])
@@ -204,6 +204,8 @@ def filter_init(config_obj, query_obj):
     for tax_id in taxid2name:
         sp_dict[taxid2name[tax_id]] = tax_id
 
+
+
     code_dict = {}
     grp_order_dict = {}
     for grp in filter_conf:
@@ -211,7 +213,7 @@ def filter_init(config_obj, query_obj):
         sorted_dict = dict(sorted(filter_conf[grp]["order_dict"].items(), key=lambda item: item[1]))
         sorted_dict = sp_dict if grp == "by_organism" else sorted_dict
         for val in sorted_dict:
-            if val != "":
+            if val not in ["", "All"]:
                 code_dict[grp].append({"value":val, "ptrn":"*"})
         grp_idx = filter_conf[grp]["grp_idx"]
         grp_order_dict[grp_idx] = grp
@@ -248,6 +250,12 @@ def filter_init(config_obj, query_obj):
             #c = "%s|%s|%s|%s" % (grp, grp_idx,len(code_parts), len(grp_id_list))
             #debug_dict[c] = True
             filter_code_list.append("%s-%s-%s" % (grp,len(code_dict[grp]), code_parts[grp_idx]))
+            nrec = len(code_parts[grp_idx])
+            ncnf = len(code_dict[grp])
+            if ncnf != nrec:
+                #return obj
+                return {"error_list":[{"error_code":"code=%s, ncnf=%s !=  nrec=%s for grp=%s, grp_idx=%s" % (obj["filter_code"],ncnf,nrec,grp,grp_idx)}]}
+            
             for j in range(0, len(code_parts[grp_idx])):
                 c = "%s|%s|%s|%s" % (grp_idx, grp, j, len(code_dict[grp]))
                 debug_dict[c] = True
