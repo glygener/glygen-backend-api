@@ -1029,11 +1029,12 @@ def get_hit_records_two(dbh,record_type,q_obj,coll,initial_hit_dict):
  
     final_hit_list = []
     if q_obj["aggregator"] == "$and":
-        agg_set = set(hit_matrix[0])
-        if len(hit_matrix) > 1:
-            for i in range(1, len(hit_matrix)):
-                agg_set = agg_set.intersection(set(hit_matrix[i]))
-        final_hit_list = list(agg_set)
+        if len(hit_matrix) > 0:
+            agg_set = set(hit_matrix[0])
+            if len(hit_matrix) > 1:
+                for i in range(1, len(hit_matrix)):
+                    agg_set = agg_set.intersection(set(hit_matrix[i]))
+            final_hit_list = list(agg_set)
     else:
         final_hit_list = []
         for i in range(0, len(hit_matrix)):

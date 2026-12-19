@@ -207,7 +207,8 @@ class Glycan(Resource):
             req_obj_extra = get_req_obj(request)
             if req_obj_extra != None:
                 for k in req_obj_extra:
-                    req_obj[k] = req_obj_extra[k]
+                    if type(k) is str:
+                        req_obj[k] = req_obj_extra[k]
             log_obj = log_request(req_obj, "/glycan/detail/", request)
             if "error_list" not in log_obj:
                 res_obj = glycan_detail(req_obj, config_obj)

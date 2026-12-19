@@ -7,7 +7,7 @@ from bson import json_util
 import pymongo
 from pymongo import MongoClient
 import datetime
-
+import socket
 
 __version__="1.0"
 __status__ = "Dev"
@@ -20,23 +20,24 @@ def main():
     
     usage = "\n%prog  [options]"
     parser = OptionParser(usage,version="%prog version___")
-    parser.add_option("-s","--server",action="store",dest="server",help="dev/tst/beta/prd")
     parser.add_option("-i","--logid",action="store",dest="logid",help="") 
     (options,args) = parser.parse_args()
 
-    for key in ([options.server, options.logid]):
+    for key in ([options.logid]):
         if not (key):
             parser.print_help()
             sys.exit(0)
 
-    server = options.server
+    host_name = socket.gethostname()
+    host_vm = host_name.split("-")[-1]
+
+
     log_id = options.logid
 
 
     db_name = "glydb"
 
     config_obj = json.loads(open("./conf/config.json", "r").read())
-    #mongo_port = config_obj["dbinfo"]["port"][server]
     mongo_port = "27017"
     host = "mongodb://127.0.0.1:%s" % (mongo_port)
   
@@ -54,6 +55,7 @@ def main():
         client.server_info()
         dbh = client[glydb_name]
         log_doc = dbh["c_log"].find_one({"id":log_id})
+        print (log_doc)
         request_doc = {} 
         if "request_id" in log_doc:
             request_id = log_doc["request_id"]

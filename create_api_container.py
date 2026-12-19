@@ -56,6 +56,7 @@ def main():
 
     host_name = socket.gethostname()
     host_vm = host_name.split("-")[-1]
+    docker_gid = os.stat("/var/run/docker.sock").st_gid
 
 
     db_name = "glydb"
@@ -105,6 +106,7 @@ def main():
     aisearch_token = token_doc[host_vm]["AI_SEARCH_STATIC_BEARER_TOKEN"]
    
     cmd = "docker create --name %s --network %s -p 127.0.0.1:%s:8888" % (api_container, network, port)
+    cmd += " --group-add %d" % docker_gid
     cmd += " -v /var/run/docker.sock:/var/run/docker.sock -v /usr/bin/docker:/usr/bin/docker"
     cmd += " -v %s:%s -v %s:%s -v %s:%s -e MONGODB_CONNSTRING=%s -e DB_NAME=%s" % (downloads_path, downloads_path, data_path, data_path, testdb_path, testdb_path, conn_str, mongo_db)
     cmd += " -e MAIL_SERVER=%s -e MAIL_PORT=%s -e MAIL_SENDER=%s -e DATA_PATH=%s -e DOWNLOADS_PATH=%s -e SERVER=%s -e AISEARCH_TOKEN=%s  %s" % (mail_server, mail_port, mail_sender, data_path, downloads_path, host_vm, aisearch_token, image)  

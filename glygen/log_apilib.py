@@ -66,9 +66,9 @@ def log_init(query_obj, config_obj):
     stat_obj = {"pagestat":{}, "typestat":{}, "userstat":{}}
     for doc in dbh["c_userlog"].find(mongo_query):
         #page_name = doc["page"].split("/")[-1]
-        page_name = doc["page"]
-        user_name = doc["user"]
-        type_name = doc["type"]
+        page_name = doc["page"] if "page" in doc else "unknown"
+        user_name = doc["user"] if "user" in doc else "unknown"
+        type_name = doc["type"] if "type" in doc else "unknown"
         if page_name not in stat_obj["pagestat"]:
             stat_obj["pagestat"][page_name] = {"access":0, "error":0}
         if user_name not in stat_obj["userstat"]:

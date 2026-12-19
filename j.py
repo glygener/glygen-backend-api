@@ -1,8 +1,15 @@
 import json
+import glob
 
-doc = json.load(open("junk.json"))
-print (json.dumps(doc["filters"], indent=4))
+in_file = "/data/shared/glygen/releases/data/v-2.13.1/jsondb/searchinitdb/searchinitdb.json"
+doc = json.load(open(in_file))
+for k in doc:
+    print (k)
 exit()
-for obj in doc["results"]:
-    print (obj["keywords"])
+
+
+file_list = glob.glob("/data/shared/glygen/releases/data/v-2.13.1/jsondb/graphdb/*.json")
+for in_file in file_list:
+    print (in_file)
+    doc_list = json.load(open(in_file))
 

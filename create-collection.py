@@ -51,7 +51,10 @@ def main():
         )
         client.server_info()
         dbh = client[glydb_name]
-        res = dbh[coll].insert_one({})
+        doc = {}
+        if coll == "c_aisearch":
+            doc = {"protein_ai_search":True, "glycan_ai_search":True}
+        res = dbh[coll].insert_one(doc)
 
     except pymongo.errors.ServerSelectionTimeoutError as err:
         print (err)

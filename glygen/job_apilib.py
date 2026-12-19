@@ -1082,10 +1082,12 @@ def validate_input(dbh, job_obj, config_obj, release_dir, server):
         job_obj["md5sum"] = hash_obj.hexdigest()
     elif job_type in ["structure_search"]:
         job_obj["seq_id"] = "QUERY"
-        res_obj["buffer"] = json.dumps(job_obj["parameters"])
-        hash_str = "%s %s" % (job_obj["seq_id"], job_obj["parameters"]["seq"])
-        hash_obj = hashlib.md5(hash_str.encode('utf-8'))
-        job_obj["md5sum"] = hash_obj.hexdigest()
+        if "parameters" in job_obj:
+            if "seq" in job_obj["parameters"]:
+                res_obj["buffer"] = json.dumps(job_obj["parameters"])
+                hash_str = "%s %s" % (job_obj["seq_id"], job_obj["parameters"]["seq"])
+                hash_obj = hashlib.md5(hash_str.encode('utf-8'))
+                job_obj["md5sum"] = hash_obj.hexdigest()
     elif job_type in ["batch_retrieval"]:
         res_obj["buffer"] = json.dumps(job_obj["parameters"])
         ns = job_obj["parameters"]["inputnamespace"] if "inputnamespace" in job_obj["parameters"] else ""

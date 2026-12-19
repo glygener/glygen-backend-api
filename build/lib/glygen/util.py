@@ -41,13 +41,14 @@ def get_query_filter_code(query_filters, record_type, filter_conf):
     record_type = "protein" if record_type == "ortholog" else record_type
 
     code_dict = {}
-    for grp in sorted(filter_conf[record_type]):
-        code_dict[grp] = []
-        sorted_dict = dict(sorted(filter_conf[record_type][grp]["order_dict"].items(), key=lambda item: item[1]))
-        sorted_dict = sp_dict if grp == "by_organism" else sorted_dict
-        for val in sorted_dict:
-            if val != "":
-                code_dict[grp].append({"value":val, "ptrn":"*"})
+    if record_type in filter_conf:
+        for grp in sorted(filter_conf[record_type]):
+            code_dict[grp] = []
+            sorted_dict = dict(sorted(filter_conf[record_type][grp]["order_dict"].items(), key=lambda item: item[1]))
+            sorted_dict = sp_dict if grp == "by_organism" else sorted_dict
+            for val in sorted_dict:
+                if val != "":
+                    code_dict[grp].append({"value":val, "ptrn":"*"})
 
     for obj in query_filters:
         grp = obj["id"]
@@ -976,7 +977,8 @@ def create_list_objects(dbh,cache_id, cache_info, cache_collection, final_fields
     id_list = []
     qry_obj = {"list_id":cache_id}
     for doc in dbh[cache_collection].find(qry_obj):
-        id_list += doc["results"]
+        if type(doc["results"]) is list:
+            id_list += doc["results"]
     id_list = list(set(id_list))
     
     #return {"cache":cache_collection, "list":id_list}
@@ -1506,6 +1508,8 @@ def get_errors_in_query(svc_name, query_obj, config_obj):
                     if type(query_obj[key1][key2]) in [str]:
                         query_obj[key1][key2] = query_obj[key1][key2].strip()
 
+    if svc_name not in config_obj:
+        return {"error_list":[{"error_code": "unknown service name=%s" % (svc_name)}]}
 
     dbh, error_obj = get_mongodb()
     if error_obj != {}:

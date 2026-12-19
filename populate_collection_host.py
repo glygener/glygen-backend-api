@@ -211,9 +211,6 @@ def main():
                         if coll == "c_batch":
                             if "expression" in doc["sections"]:
                                 doc["sections"]["expression"] = collapse_objects(doc["sections"]["expression"])
-                        if coll in ["c_index"]:
-                            for obj in doc:
-                                result = tmpdb_dbh[coll].insert_one(obj)
                         else:
                             result = tmpdb_dbh[coll].insert_one(doc)     
                         nrecords += 1

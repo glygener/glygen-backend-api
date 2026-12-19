@@ -510,6 +510,9 @@ def glycan_section(query_obj, config_obj):
     mongo_query = {"glytoucan_ac":{'$eq': glytoucan_ac}}
     doc = dbh[collection].find_one(mongo_query)
 
+    if doc == None:
+        return {"error_list":[{"error":"no record found for %s" % (glytoucan_ac)}]}
+
     sec = query_obj["section"]
     if sec not in doc:
         return {"error_list":[{"error":"section-%s not found" % (sec)}]}

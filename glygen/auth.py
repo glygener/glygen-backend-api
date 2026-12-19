@@ -192,8 +192,9 @@ class Auth(Resource):
         try:
             req_obj = get_req_obj(request)
             req_obj["status"], req_obj["access"], req_obj["role"] = 0, "readonly", ""
-            if req_obj["email"] in config_obj["admin_list"]:
-                req_obj["status"], req_obj["access"], req_obj["role"] = 1, "write", "admin"
+            if "email" in req_obj:
+                if req_obj["email"] in config_obj["admin_list"]:
+                    req_obj["status"], req_obj["access"], req_obj["role"] = 1, "write", "admin"
             log_obj = log_request(req_obj, "/auth/register/", request)
             if "error_list" not in log_obj:
                 res_obj = auth_register(req_obj, config_obj)

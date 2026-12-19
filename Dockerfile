@@ -36,7 +36,8 @@ RUN groupadd --gid "${HOST_GLYGEN_GID}" appuser \
  && useradd --system --gid appuser --home-dir /app --no-create-home \
       --shell /usr/sbin/nologin appuser \
  && mkdir -p /usr/local/var/glygen-instance /data/shared/glygen \
- && chown -R appuser:appuser /app /usr/local/var/glygen-instance
+ && chown -R appuser:appuser /app /usr/local/var/glygen-instance \
+ && chown -R appuser:appuser /var/run
 
 
 USER appuser

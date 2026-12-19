@@ -1042,8 +1042,8 @@
                 "label": "Species List",
                 "order": 14,
                 "tooltip": "",
-                "immutable": false,
-                "default": false,
+                "immutable": true,
+                "default": true,
                 "categories": [
                     {
                         "id": "Annotation",
@@ -1390,6 +1390,21 @@
                     {
                         "id": "Identifier",
                         "order": 40
+                    }
+                ]
+            },
+				{   
+                "id": "tissue",
+                "property_name": "tissue",
+                "label": "Tissue Info",
+                "order": 36,
+                "tooltip": "",
+                "immutable": true,
+                "default": true,
+                "categories": [
+                    {   
+                        "id": "Annotation",
+                        "order": 20
                     }
                 ]
             }

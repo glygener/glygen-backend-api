@@ -46,6 +46,8 @@ def main():
     db_obj = config_obj["dbinfo"][db_name]
     glydb_name, db_user, db_pass =  db_obj["db"], db_obj["user"], db_obj["password"]
 
+    batched_colls = config_obj["batched_colls"]
+
     if coll_list == []:
         for db in config_obj["downloads"]["jsondb"]:
             coll = "c_" + db[:-2]
@@ -68,7 +70,7 @@ def main():
             db = coll[2:] + "db"
             file_list = glob.glob(jsondb_dir + db + "/*.json")
             n_one = len(file_list)
-            if coll in ["c_index"]:
+            if coll in batched_colls:
                 n_one = 0
                 for in_file in file_list:
                     n_one += len(json.load(open(in_file)))

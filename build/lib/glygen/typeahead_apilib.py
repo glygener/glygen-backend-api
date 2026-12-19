@@ -710,10 +710,10 @@ def categorized_typeahead(query_obj, config_obj):
   
     collection = "c_protein"
 
+    hit_dict = {}
     mongo_query = {}
     if query_obj["field"] == "go_term":
         mongo_query = {"go_annotation.categories.go_terms.name":{'$regex': query_obj["value"], '$options': 'i'}}
-        hit_dict = {}
         seen = {}
         total = 0
         limit_one = query_obj["total_limit"]
