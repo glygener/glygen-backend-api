@@ -1,19 +1,19 @@
 {
-            "concept_query_list": [
-                {
-                    "concept": "glycan",
-                    "query": {
-                        "aggregator": "$and",
-                        "unaggregated_list": [
-                            {
-                                "path": "classification.subtype.name",
-                                "operator": "$regex",
-                                "order": 0,
-                                "string_value": "Core-fucosylated"
-                            }
-                        ],
-                        "aggregated_list": []
-                    }
-                }
-            ]
-        }
+  "concept_query_list": [
+    {
+      "concept": "species",
+      "query": {
+        "aggregator": "$and",
+        "aggregated_list": [],
+        "unaggregated_list": [
+          {
+            "path": "name",
+            "order": 0,
+            "operator": "$eq",
+            "string_value": "Human"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -226,6 +226,9 @@ def filter_init(config_obj, query_obj):
     query_site_cat = table_id.replace("glycosylation_", "")
     debug_dict = {}
     for obj in doc[sec]:
+        s = obj["start_pos"] if "start_pos" in obj else "*"
+        e = obj["end_pos"] if "end_pos" in obj else "*"
+        site_id = "%s.%s.%s" % (obj["uniprot_canonical_ac"], s, e)
         #this fill filter out objects that are coming from tables that are not glycosylation
         #later this should be relaxed to include other tables
         if sec.find("glycosylation") != -1 and "site_category_dict" not in obj:
@@ -242,12 +245,14 @@ def filter_init(config_obj, query_obj):
             return {"error_list":[{"error_code":"missing-value-for-filter-code"}]}
         code_parts = obj["filter_code"].split(".")
         debug_dict["code_parts"] = code_parts
-        filter_code_list.append(obj["filter_code"])
+        #filter_code_list.append(obj["filter_code"])
         for grp_idx in range(0, len(grp_id_list)):
             grp = grp_id_list[grp_idx]
-            #c = "%s|%s|%s|%s" % (grp, grp_idx,len(code_parts), len(grp_id_list))
-            #debug_dict[c] = True
-            filter_code_list.append("%s-%s-%s" % (grp,len(code_dict[grp]), code_parts[grp_idx]))
+            c = "%s|%s|%s|%s" % (grp, grp_idx,len(code_parts), len(grp_id_list))
+            debug_dict[c] = True
+            #filter_code_list.append("%s-%s-%s" % (grp,len(code_dict[grp]), code_parts[grp_idx]))
+            if grp == "by_organism":
+                filter_code_list.append(site_id + ":"  + code_parts[grp_idx])
             for j in range(0, len(code_parts[grp_idx])):
                 c = "%s|%s|%s|%s" % (grp_idx, grp, j, len(code_dict[grp]))
                 debug_dict[c] = True
@@ -260,7 +265,7 @@ def filter_init(config_obj, query_obj):
                     count_dict[grp][label] += 1
    
     #return debug_dict
-    #return filter_code_list
+    #return list(set(filter_code_list))
     #return count_dict
 
 
