@@ -21,7 +21,6 @@ def site_search_init(config_obj):
 
     collection = "c_searchinit"
     doc =  dbh[collection].find_one({})
-
     res_obj = doc["site"]
     
     return res_obj

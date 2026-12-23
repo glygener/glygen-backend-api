@@ -173,6 +173,11 @@ def glycan_search(query_obj, config_obj):
         if "operation" not in query_obj["organism"]:
             return {"error_list":[{"error_code":"missing-parameter", 
                 "field":"organism.operation"}]}
+        if "organism_list" in query_obj["organism"]:
+            for o in query_obj["organism"]["organism_list"]:
+                if "glygen_name" in o:
+                    o["glygen_name"] = o["glygen_name"].replace("(","\\(").replace(")","\\)")
+
 
 
     residue_list = []
