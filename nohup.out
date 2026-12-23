@@ -1,0 +1,42 @@
+flag-1 2026-12-22T18:52:54.234-0500	writing `tmpdb.c_list` to `/data/shared/glygen/mongodump/tmpdb/c_list.bson`
+2026-12-22T18:52:57.204-0500	[####....................]  tmpdb.c_list  338337/1756781  (19.3%)
+2026-12-22T18:53:00.204-0500	[#########...............]  tmpdb.c_list  719906/1756781  (41.0%)
+2026-12-22T18:53:03.204-0500	[##############..........]  tmpdb.c_list  1077125/1756781  (61.3%)
+2026-12-22T18:53:06.204-0500	[###################.....]  tmpdb.c_list  1428725/1756781  (81.3%)
+2026-12-22T18:53:08.648-0500	[########################]  tmpdb.c_list  1756781/1756781  (100.0%)
+2026-12-22T18:53:10.045-0500	done dumping `tmpdb.c_list` (1756781 documents)
+flag-2 2026-12-22T18:53:10.096-0500	The --db and --collection flags are deprecated for this use-case; please use --nsInclude instead, i.e. with --nsInclude=${DATABASE}.${COLLECTION}
+2026-12-22T18:53:10.099-0500	building a list of collections to restore from `/data/shared/glygen/mongodump/tmpdb` dir
+2026-12-22T18:53:10.100-0500	don't know what to do with file `/data/shared/glygen/mongodump/tmpdb/prelude.json`, skipping...
+2026-12-22T18:53:10.100-0500	reading metadata for `glydb.c_list` from `/data/shared/glygen/mongodump/tmpdb/c_list.metadata.json`
+2026-12-22T18:53:10.103-0500	dropping collection `glydb.c_list` before restoring
+2026-12-22T18:53:10.112-0500	restoring `glydb.c_list` from `/data/shared/glygen/mongodump/tmpdb/c_list.bson`
+2026-12-22T18:53:13.096-0500	[........................]  glydb.c_list  107MB/2.69GB  (3.9%)
+2026-12-22T18:53:16.096-0500	[#.......................]  glydb.c_list  217MB/2.69GB  (7.9%)
+2026-12-22T18:53:19.096-0500	[##......................]  glydb.c_list  328MB/2.69GB  (11.9%)
+2026-12-22T18:53:22.097-0500	[###.....................]  glydb.c_list  439MB/2.69GB  (15.9%)
+2026-12-22T18:53:25.096-0500	[####....................]  glydb.c_list  552MB/2.69GB  (20.0%)
+2026-12-22T18:53:28.096-0500	[#####...................]  glydb.c_list  670MB/2.69GB  (24.3%)
+2026-12-22T18:53:31.096-0500	[######..................]  glydb.c_list  783MB/2.69GB  (28.4%)
+2026-12-22T18:53:34.097-0500	[#######.................]  glydb.c_list  895MB/2.69GB  (32.5%)
+2026-12-22T18:53:37.096-0500	[########................]  glydb.c_list  1015MB/2.69GB  (36.8%)
+2026-12-22T18:53:40.097-0500	[#########...............]  glydb.c_list  1.10GB/2.69GB  (40.8%)
+2026-12-22T18:53:43.097-0500	[##########..............]  glydb.c_list  1.21GB/2.69GB  (45.1%)
+2026-12-22T18:53:46.096-0500	[###########.............]  glydb.c_list  1.33GB/2.69GB  (49.3%)
+2026-12-22T18:53:49.097-0500	[############............]  glydb.c_list  1.44GB/2.69GB  (53.5%)
+2026-12-22T18:53:52.096-0500	[#############...........]  glydb.c_list  1.55GB/2.69GB  (57.6%)
+2026-12-22T18:53:55.097-0500	[##############..........]  glydb.c_list  1.66GB/2.69GB  (61.8%)
+2026-12-22T18:53:58.097-0500	[###############.........]  glydb.c_list  1.78GB/2.69GB  (65.9%)
+2026-12-22T18:54:01.097-0500	[################........]  glydb.c_list  1.89GB/2.69GB  (70.0%)
+2026-12-22T18:54:04.097-0500	[#################.......]  glydb.c_list  2.00GB/2.69GB  (74.3%)
+2026-12-22T18:54:07.096-0500	[##################......]  glydb.c_list  2.11GB/2.69GB  (78.4%)
+2026-12-22T18:54:10.096-0500	[###################.....]  glydb.c_list  2.23GB/2.69GB  (82.6%)
+2026-12-22T18:54:13.096-0500	[####################....]  glydb.c_list  2.33GB/2.69GB  (86.6%)
+2026-12-22T18:54:16.096-0500	[#####################...]  glydb.c_list  2.45GB/2.69GB  (90.9%)
+2026-12-22T18:54:19.097-0500	[######################..]  glydb.c_list  2.56GB/2.69GB  (95.2%)
+2026-12-22T18:54:22.097-0500	[#######################.]  glydb.c_list  2.66GB/2.69GB  (98.9%)
+2026-12-22T18:54:22.852-0500	[########################]  glydb.c_list  2.69GB/2.69GB  (100.0%)
+2026-12-22T18:54:22.852-0500	finished restoring `glydb.c_list` (1756781 documents, 0 failures)
+2026-12-22T18:54:22.852-0500	restoring indexes for collection `glydb.c_list` from metadata
+2026-12-22T18:54:22.852-0500	index: &idx.IndexDocument{Options:bson.M{"name":"record_id_index", "v":2}, Key:bson.D{bson.E{Key:"record_id", Value:-1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-12-22T18:54:28.010-0500	1756781 document(s) restored successfully. 0 document(s) failed to restore.

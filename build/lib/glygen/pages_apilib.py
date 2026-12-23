@@ -177,18 +177,28 @@ def filter_init(config_obj, query_obj):
         doc.pop("_id")
 
 
+    n1 = len(doc["glycosylation"])
+    
+
     debug_obj = {"before":{}, "after":{}}
     for s in doc:
         debug_obj["before"][s] = len(doc[s])
 
     # Get section objects if this record was batched
-    #q = {"recordid": record_id, "recordtype": "publication"}
     q = {"recordid":{"$regex":record_id, "$options":"i"}, "recordtype": record_type}
-    batch_doc = dbh["c_batch"].find_one(q)
-    if batch_doc != None:
+    tmp_dict = {}
+    for batch_doc in dbh["c_batch"].find(q):
         for sec in batch_doc["sections"]:
+            if sec not in tmp_dict:
+                tmp_dict[sec] = []
             if sec in doc:
-                doc[sec] += batch_doc["sections"][sec]
+                tmp_dict[sec] += batch_doc["sections"][sec]
+    for sec in tmp_dict:
+        doc[sec] = tmp_dict[sec]
+
+    #n2 = len(doc["glycosylation"])
+    #return {"n1":n1, "n2":n2}
+    
 
     for s in doc:
         debug_obj["after"][s] = len(doc[s])
@@ -204,6 +214,8 @@ def filter_init(config_obj, query_obj):
     for tax_id in taxid2name:
         sp_dict[taxid2name[tax_id]] = tax_id
 
+
+
     code_dict = {}
     grp_order_dict = {}
     for grp in filter_conf:
@@ -211,7 +223,7 @@ def filter_init(config_obj, query_obj):
         sorted_dict = dict(sorted(filter_conf[grp]["order_dict"].items(), key=lambda item: item[1]))
         sorted_dict = sp_dict if grp == "by_organism" else sorted_dict
         for val in sorted_dict:
-            if val != "":
+            if val not in ["", "All"]:
                 code_dict[grp].append({"value":val, "ptrn":"*"})
         grp_idx = filter_conf[grp]["grp_idx"]
         grp_order_dict[grp_idx] = grp
@@ -226,9 +238,6 @@ def filter_init(config_obj, query_obj):
     query_site_cat = table_id.replace("glycosylation_", "")
     debug_dict = {}
     for obj in doc[sec]:
-        s = obj["start_pos"] if "start_pos" in obj else "*"
-        e = obj["end_pos"] if "end_pos" in obj else "*"
-        site_id = "%s.%s.%s" % (obj["uniprot_canonical_ac"], s, e)
         #this fill filter out objects that are coming from tables that are not glycosylation
         #later this should be relaxed to include other tables
         if sec.find("glycosylation") != -1 and "site_category_dict" not in obj:
@@ -248,11 +257,15 @@ def filter_init(config_obj, query_obj):
         #filter_code_list.append(obj["filter_code"])
         for grp_idx in range(0, len(grp_id_list)):
             grp = grp_id_list[grp_idx]
-            c = "%s|%s|%s|%s" % (grp, grp_idx,len(code_parts), len(grp_id_list))
-            debug_dict[c] = True
-            #filter_code_list.append("%s-%s-%s" % (grp,len(code_dict[grp]), code_parts[grp_idx]))
-            if grp == "by_organism":
-                filter_code_list.append(site_id + ":"  + code_parts[grp_idx])
+            #c = "%s|%s|%s|%s" % (grp, grp_idx,len(code_parts), len(grp_id_list))
+            #debug_dict[c] = True
+            filter_code_list.append("%s-%s-%s" % (grp,len(code_dict[grp]), code_parts[grp_idx]))
+            nrec = len(code_parts[grp_idx])
+            ncnf = len(code_dict[grp])
+            if ncnf != nrec:
+                #return obj
+                return {"error_list":[{"error_code":"code=%s, ncnf=%s !=  nrec=%s for grp=%s, grp_idx=%s" % (obj["filter_code"],ncnf,nrec,grp,grp_idx)}]}
+            
             for j in range(0, len(code_parts[grp_idx])):
                 c = "%s|%s|%s|%s" % (grp_idx, grp, j, len(code_dict[grp]))
                 debug_dict[c] = True
@@ -265,7 +278,7 @@ def filter_init(config_obj, query_obj):
                     count_dict[grp][label] += 1
    
     #return debug_dict
-    #return list(set(filter_code_list))
+    #return filter_code_list
     #return count_dict
 
 

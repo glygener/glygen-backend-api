@@ -149,8 +149,9 @@
             "group_label":"By Data",
             "label_dict":{},
             "order_dict":{
-               "SNV":1, "Mutagenesis":2, "Glycation":3, "Binding":4, "Publication":5, "Disease":6, "Pathway":7
-            }
+               "SNV":1, "Mutagenesis":2, "Glycation":3, "Binding":4, "Publication":5, "Disease":6, "Pathway":7,
+					"Metal Binging":8
+				}
         },
 			"by_mass":{
             "grp_idx": 2,

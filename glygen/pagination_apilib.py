@@ -52,6 +52,8 @@ def pagination_page(query_obj, config_obj):
         return {"error_list":post_error_list}
 
 
+    n1 = len(doc["glycosylation"])
+
     # Get section objects if this record was batched 
     #q = {"recordid": record_id, "recordtype": record_type}
     q = {"recordid": {"$regex":record_id, "$options":"i"}, "recordtype": record_type}
@@ -65,6 +67,8 @@ def pagination_page(query_obj, config_obj):
     for sec in tmp_dict:
         doc[sec] = tmp_dict[sec]
 
+    #n2 = len(doc["glycosylation"])
+    #return {"n1":n1, "n2":n2}
     #return tmp_dict
    
      

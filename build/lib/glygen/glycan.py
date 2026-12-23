@@ -92,6 +92,8 @@ class Glycan(Resource):
         res_obj, log_obj = {}, {}
         try:
             req_obj = get_req_obj(request)
+            if req_obj == {}:
+                req_obj = {"operation":"AND","query_type":"search_glycan"}
             log_obj = log_request(req_obj, "/glycan/search/", request)
             if "error_list" not in log_obj:
                 res_obj = glycan_search(req_obj, config_obj)

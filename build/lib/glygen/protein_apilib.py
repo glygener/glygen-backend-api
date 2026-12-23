@@ -305,7 +305,12 @@ def protein_alignment(query_obj, config_obj):
         tmp_obj = {}
         for sec in sec_list:
             tmp_obj[sec] = canon_obj[sec]
+        if "sequence_features" in canon_obj:
+            for k in ["sites_with_n_glyco_sequon_gain","sites_with_o_glyco_site_loss","sites_with_n_glyco_sequon_loss"]:
+                if k in canon_obj["sequence_features"]:
+                    tmp_obj[k] = canon_obj["sequence_features"][k]
         obj["details"].append(tmp_obj)
+
 
     return obj
 

@@ -154,6 +154,8 @@ class Biomarker(Resource):
         res_obj, log_obj = {}, {}
         try:
             req_obj = get_req_obj(request)
+            if req_obj == {}:
+                req_obj = {"operation":"AND","query_type":"search_biomarker"}
             log_obj = log_request(req_obj, "/biomarker/search/", request)
             if "error_list" not in log_obj:
                 res_obj = biomarker_search(req_obj, config_obj)

@@ -211,8 +211,7 @@ def main():
                         if coll == "c_batch":
                             if "expression" in doc["sections"]:
                                 doc["sections"]["expression"] = collapse_objects(doc["sections"]["expression"])
-                        else:
-                            result = tmpdb_dbh[coll].insert_one(doc)     
+                        result = tmpdb_dbh[coll].insert_one(doc)     
                         nrecords += 1
                         if nrecords != 0 and nrecords%1000 == 0:
                             msg = " ... loaded %s out of %s documents to tmpdb.%s" % (nrecords, nrecords_total, coll)
@@ -262,12 +261,13 @@ def main():
             cmd += "--db tmpdb --collection %s --out %s "
             cmd = cmd % (tmpdb_user, tmpdb_pass, coll, dump_dir)
             x = subprocess.getoutput(cmd)
-
+            print ("flag-1", x)
             write_progress_msg("\n ... restoring tmpdb dump to %s.%s" % (glydb_name, coll), "a")
             cmd = "mongorestore --username %s --password %s --db %s "
             cmd += "%s/tmpdb --drop "
             cmd = cmd % (glydb_user, glydb_pass, glydb_name, dump_dir)
             x = subprocess.getoutput(cmd)
+            print ("flag-2", x)
             write_progress_msg("\n ... finished restoring", "a") 
 
 

@@ -1,9 +1,1 @@
-{
-  "record_type": "publication",
-  "table_id": "glycosylation_reported_with_glycan",
-  "record_id": "40914422"
-}
-
-
-
-
+{"operation":"AND","query_type":"search_glycan","organism":{"organism_list":[{"glygen_name":"Ebola (BDBV)"}],"annotation_category":"","operation":"or"}}

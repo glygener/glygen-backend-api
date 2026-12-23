@@ -6,9 +6,9 @@ import json
 from bson import json_util
 import pymongo
 from pymongo import MongoClient
-
 import datetime
 import pytz
+import socket
 
 __version__="1.0"
 __status__ = "Dev"
@@ -21,23 +21,24 @@ def main():
 
     usage = "\n%prog  [options]"
     parser = OptionParser(usage,version="%prog version___")
-    parser.add_option("-s","--server",action="store",dest="server",help="dev/tst/beta/prd")
     parser.add_option("-v","--ver",action="store",dest="ver",help="2.0/2.1 ...")
     parser.add_option("-c","--cmp",action="store",dest="cmp",help="data/api/software")
         
     (options,args) = parser.parse_args()
 
-    for key in ([options.server, options.ver, options.cmp]):
+    for key in ([options.ver, options.cmp]):
         if not (key):
             parser.print_help()
             sys.exit(0)
 
-    server = options.server
+    host_name = socket.gethostname()
+    host_vm = host_name.split("-")[-1]
+
     ver = options.ver
     cmp = options.cmp
 
     config_obj = json.loads(open("./conf/config.json", "r").read())
-    #mongo_port = config_obj["dbinfo"]["port"][server]
+    #mongo_port = config_obj["dbinfo"]["port"][host_vm]
     mongo_port = "27017"
     host = "mongodb://127.0.0.1:%s" % (mongo_port)
 
